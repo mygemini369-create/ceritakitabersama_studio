@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>CeritaKita Prompt Studio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+<h1>🎬 CeritaKita Prompt Studio</h1>
+<p>AI Drama Prompt Generator</p>
+</header>
+
+
+<section class="card">
+
+<h2>Character DNA Builder</h2>
+
+<input id="nama" placeholder="Nama karakter">
+<input id="umur" placeholder="Umur">
+<input id="asal" placeholder="Asal">
+<input id="ciri" placeholder="Ciri fisik">
+<input id="kepribadian" placeholder="Kepribadian">
+
+<button onclick="generateCharacter()">
+Generate Character DNA
+</button>
+
+<textarea id="hasilCharacter"></textarea>
+
+</section>
+
+
+
+<section class="card">
+
+<h2>Scene Prompt Builder</h2>
+
+<input id="lokasi" placeholder="Lokasi scene">
+<input id="mood" placeholder="Mood">
+<input id="aksi" placeholder="Aksi karakter">
+<input id="kamera" placeholder="Jenis kamera">
+
+<button onclick="generateScene()">
+Generate Scene Prompt
+</button>
+
+<textarea id="hasilScene"></textarea>
+
+</section>
+
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
