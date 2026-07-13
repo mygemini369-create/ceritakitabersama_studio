@@ -2,137 +2,238 @@
 <html lang="id">
 
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>CK Studio - AI Drama Production Suite</title>
 
     <link rel="stylesheet" href="style.css">
+
 </head>
 
 <body>
 
-    <!-- HEADER -->
-    <header class="header">
+<header class="header">
 
-        <div>
-            <h1>🎬 CK Studio</h1>
-            <p>AI Drama Production Suite</p>
-        </div>
+    <div>
 
-        <div class="version">
-            Version 0.1
-        </div>
+        <h1>🎬 CK Studio</h1>
 
-    </header>
-
-    <!-- MENU -->
-    <nav class="menu">
-
-        <button>🏠 Dashboard</button>
-
-        <button>👤 Character</button>
-
-        <button>🎬 Scene</button>
-
-        <button>📺 Episode</button>
-
-        <button>📖 Storyboard</button>
-
-    </nav>
-
-    <div class="container">
-
-        <!-- CHARACTER -->
-        <section class="card">
-
-            <h2>👤 Character Manager</h2>
-
-            <input id="nama" placeholder="Nama Karakter">
-
-            <input id="umur" placeholder="Umur">
-
-            <input id="asal" placeholder="Asal / Etnis">
-
-            <input id="ciri" placeholder="Ciri Fisik">
-
-            <input id="kepribadian" placeholder="Kepribadian">
-
-            <input id="pakaian" placeholder="Pakaian">
-
-            <input id="suara" placeholder="Suara">
-
-            <textarea id="background"
-                placeholder="Background Karakter"></textarea>
-
-            <button onclick="generateCharacter()">
-
-                Generate Character DNA
-
-            </button>
-
-            <textarea id="hasilCharacter"
-                placeholder="Hasil Character DNA"></textarea>
-
-        </section>
-
-        <!-- SCENE -->
-        <section class="card">
-
-            <h2>🎬 Scene Builder</h2>
-
-            <input id="judul" placeholder="Judul Scene">
-
-            <input id="lokasi" placeholder="Lokasi">
-
-            <input id="waktu" placeholder="Waktu">
-
-            <input id="cuaca" placeholder="Cuaca">
-
-            <input id="mood" placeholder="Mood">
-
-            <input id="aksi" placeholder="Aksi Karakter">
-
-            <input id="ekspresi" placeholder="Ekspresi">
-
-            <input id="kamera" placeholder="Gerakan Kamera">
-
-            <input id="dialog" placeholder="Dialog">
-
-            <input id="sound" placeholder="Ambient Sound">
-
-            <button onclick="generateScene()">
-
-                Generate Scene Prompt
-
-            </button>
-
-            <textarea id="hasilScene"
-                placeholder="Hasil Prompt Scene"></textarea>
-
-        </section>
-
-        <!-- OUTPUT -->
-        <section class="card">
-
-            <h2>📋 Prompt Result</h2>
-
-            <button id="copyBtn">
-
-                📋 Copy Prompt
-
-            </button>
-
-            <button id="downloadBtn">
-
-                💾 Download TXT
-
-            </button>
-
-        </section>
+        <p>AI Drama Production Suite</p>
 
     </div>
 
-    <script src="script.js"></script>
+    <div class="version">
+
+        Version 0.2
+
+    </div>
+
+</header>
+
+
+<nav class="menu">
+
+    <button>🏠 Dashboard</button>
+
+    <button>👤 Character</button>
+
+    <button>🎬 Scene</button>
+
+    <button>📺 Episode</button>
+
+    <button>📖 Storyboard</button>
+
+    <button>⚙ Settings</button>
+
+</nav>
+
+
+<div class="container">
+
+
+<!-- ========================= -->
+<!-- CHARACTER -->
+<!-- ========================= -->
+
+<section class="card">
+
+<h2>👤 Character Manager</h2>
+
+<input id="nama" placeholder="Nama Karakter">
+
+<input id="umur" placeholder="Umur">
+
+<input id="asal" placeholder="Asal / Etnis">
+
+<input id="ciri" placeholder="Ciri Fisik">
+
+<input id="kepribadian" placeholder="Kepribadian">
+
+<input id="pakaian" placeholder="Pakaian">
+
+<input id="suara" placeholder="Suara Karakter">
+
+<textarea
+id="background"
+placeholder="Background Karakter"></textarea>
+
+
+<div class="button-row">
+
+<button onclick="generateCharacter()">
+
+Generate DNA
+
+</button>
+
+<button onclick="saveCharacter()">
+
+💾 Simpan
+
+</button>
+
+<button onclick="loadCharacter()">
+
+📂 Muat
+
+</button>
+
+<button onclick="clearCharacter()">
+
+🗑 Hapus
+
+</button>
+
+</div>
+
+
+<textarea
+id="hasilCharacter"
+placeholder="MASTER CHARACTER DNA akan muncul di sini"></textarea>
+
+</section>
+
+
+<!-- ========================= -->
+<!-- SCENE -->
+<!-- ========================= -->
+
+<section class="card">
+
+<h2>🎬 Scene Builder</h2>
+
+<input id="judul" placeholder="Judul Scene">
+
+<input id="lokasi" placeholder="Lokasi">
+
+<input id="waktu" placeholder="Waktu">
+
+<input id="cuaca" placeholder="Cuaca">
+
+<input id="mood" placeholder="Mood">
+
+<input id="aksi" placeholder="Aksi">
+
+<input id="ekspresi" placeholder="Ekspresi">
+
+<input id="kamera" placeholder="Gerakan Kamera">
+
+<input id="dialog" placeholder="Dialog">
+
+<input id="sound" placeholder="Ambient Sound">
+
+
+<div class="button-row">
+
+<button onclick="generateScene()">
+
+Generate Scene
+
+</button>
+
+<button onclick="copyScene()">
+
+📋 Copy Prompt
+
+</button>
+
+<button onclick="downloadPrompt()">
+
+💾 Download TXT
+
+</button>
+
+</div>
+
+
+<textarea
+id="hasilScene"
+placeholder="Prompt Scene akan muncul di sini"></textarea>
+
+</section>
+
+
+
+<!-- ========================= -->
+<!-- EPISODE -->
+<!-- ========================= -->
+
+<section class="card">
+
+<h2>📺 Episode Builder</h2>
+
+<input
+id="episodeTitle"
+placeholder="Judul Episode">
+
+<select id="episodeCount">
+
+<option>5 Scene</option>
+
+<option>10 Scene</option>
+
+<option>15 Scene</option>
+
+<option>20 Scene</option>
+
+</select>
+
+<button>
+
+🚧 Generate Episode (Coming Soon)
+
+</button>
+
+</section>
+
+
+
+<!-- ========================= -->
+<!-- STORYBOARD -->
+<!-- ========================= -->
+
+<section class="card">
+
+<h2>📖 Storyboard</h2>
+
+<p>
+
+Fitur ini akan otomatis membuat storyboard
+setelah Episode Builder selesai.
+
+</p>
+
+</section>
+
+
+
+</div>
+
+
+<script src="script.js"></script>
 
 </body>
 
