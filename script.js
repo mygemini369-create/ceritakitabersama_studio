@@ -1,112 +1,152 @@
-body{
+// =========================
+// CHARACTER DNA GENERATOR
+// =========================
 
-margin:0;
-font-family:Arial;
-background:#0b0b0f;
-color:white;
+function generateCharacter() {
 
-}
+    const nama = document.getElementById("nama").value;
+    const umur = document.getElementById("umur").value;
+    const asal = document.getElementById("asal").value;
+    const ciri = document.getElementById("ciri").value;
+    const kepribadian = document.getElementById("kepribadian").value;
+    const pakaian = document.getElementById("pakaian").value;
+    const suara = document.getElementById("suara").value;
+    const background = document.getElementById("background").value;
 
+    const prompt = `
 
-.app{
+==============================
+MASTER CHARACTER DNA
+==============================
 
-display:flex;
-height:100vh;
+Name:
+${nama}
 
-}
+Age:
+${umur}
 
+Ethnicity:
+${asal}
 
+Physical Appearance:
+${ciri}
 
-aside{
+Personality:
+${kepribadian}
 
-width:240px;
-background:#15151d;
-padding:20px;
+Clothing:
+${pakaian}
 
-}
+Voice:
+${suara}
 
+Background:
+${background}
 
-aside button{
+Consistency Rule:
+Use the exact same face,
+body shape,
+hair,
+voice,
+clothing,
+and personality
+in every scene.
 
-width:100%;
-padding:15px;
-margin:8px 0;
+`;
 
-background:#242430;
-color:white;
-
-border:0;
-border-radius:8px;
-
-cursor:pointer;
-
-}
-
-
-
-main{
-
-flex:1;
-padding:30px;
-
-}
-
-
-
-.grid{
-
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:20px;
+    document.getElementById("hasilCharacter").value = prompt;
 
 }
 
 
 
-.panel{
+// =========================
+// SCENE GENERATOR
+// =========================
 
-background:#181820;
-padding:25px;
-border-radius:15px;
+function generateScene() {
 
-}
+    const dna = document.getElementById("hasilCharacter").value;
 
+    const judul = document.getElementById("judul").value;
+    const lokasi = document.getElementById("lokasi").value;
+    const waktu = document.getElementById("waktu").value;
+    const cuaca = document.getElementById("cuaca").value;
+    const mood = document.getElementById("mood").value;
+    const aksi = document.getElementById("aksi").value;
+    const ekspresi = document.getElementById("ekspresi").value;
+    const kamera = document.getElementById("kamera").value;
+    const dialog = document.getElementById("dialog").value;
+    const sound = document.getElementById("sound").value;
 
+    const prompt = `
 
-.panel img{
+===================================
+CINEMATIC VIDEO PROMPT
+===================================
 
-width:150px;
-border-radius:15px;
+Scene Title:
+${judul}
 
-}
+${dna}
 
+-----------------------------------
 
+Location:
+${lokasi}
 
-input,select,textarea{
+Time:
+${waktu}
 
-width:100%;
-padding:12px;
-margin:10px 0;
+Weather:
+${cuaca}
 
-background:#252532;
-color:white;
+Mood:
+${mood}
 
-border:0;
-border-radius:8px;
+Action:
+${aksi}
 
-}
+Expression:
+${ekspresi}
 
+Dialogue:
+${dialog}
 
-textarea{
+Camera Movement:
+${kamera}
 
-height:180px;
+Ambient Sound:
+${sound}
 
-}
+Lighting:
+Natural cinematic lighting.
 
+Visual Style:
+Ultra realistic,
+cinematic,
+8K,
+movie quality,
+high detail,
+realistic skin texture,
+consistent character appearance.
 
-button{
+Negative Prompt:
+Text,
+watermark,
+logo,
+blurry,
+low quality,
+extra fingers,
+extra limbs,
+deformed face,
+duplicate character,
+artifacts,
+noise,
+distortion.
 
-background:#d62828;
-color:white;
+`;
+
+    document.getElementById("hasilScene").value = prompt;
 
 }
