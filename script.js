@@ -1,6 +1,10 @@
-// =========================
-// CHARACTER DNA GENERATOR
-// =========================
+// ======================================
+// CK STUDIO v0.3
+// ======================================
+
+// ==========================
+// GENERATE CHARACTER DNA
+// ==========================
 
 function generateCharacter() {
 
@@ -13,56 +17,129 @@ function generateCharacter() {
     const suara = document.getElementById("suara").value;
     const background = document.getElementById("background").value;
 
-    const prompt = `
+    const prompt = `🎭 MASTER CHARACTER DNA
 
-==============================
-MASTER CHARACTER DNA
-==============================
-
-Name:
+Nama:
 ${nama}
 
-Age:
+Umur:
 ${umur}
 
-Ethnicity:
+Asal:
 ${asal}
 
-Physical Appearance:
+Ciri Fisik:
 ${ciri}
 
-Personality:
+Kepribadian:
 ${kepribadian}
 
-Clothing:
+Pakaian:
 ${pakaian}
 
-Voice:
+Suara:
 ${suara}
 
 Background:
 ${background}
 
 Consistency Rule:
-Use the exact same face,
-body shape,
-hair,
-voice,
-clothing,
-and personality
-in every scene.
 
+Gunakan karakter ini secara konsisten
+di setiap scene,
+episode,
+storyboard,
+dan video AI.
 `;
 
     document.getElementById("hasilCharacter").value = prompt;
 
 }
 
+// ==========================
+// SIMPAN CHARACTER
+// ==========================
 
+function saveCharacter() {
 
-// =========================
-// SCENE GENERATOR
-// =========================
+    const character = {
+
+        nama: document.getElementById("nama").value,
+        umur: document.getElementById("umur").value,
+        asal: document.getElementById("asal").value,
+        ciri: document.getElementById("ciri").value,
+        kepribadian: document.getElementById("kepribadian").value,
+        pakaian: document.getElementById("pakaian").value,
+        suara: document.getElementById("suara").value,
+        background: document.getElementById("background").value
+
+    };
+
+    localStorage.setItem(
+        "ckstudio_character",
+        JSON.stringify(character)
+    );
+
+    alert("✅ Character berhasil disimpan");
+
+}
+
+// ==========================
+// MUAT CHARACTER
+// ==========================
+
+function loadCharacter() {
+
+    const data = localStorage.getItem("ckstudio_character");
+
+    if (!data) {
+
+        alert("Belum ada karakter yang disimpan");
+
+        return;
+
+    }
+
+    const c = JSON.parse(data);
+
+    document.getElementById("nama").value = c.nama;
+    document.getElementById("umur").value = c.umur;
+    document.getElementById("asal").value = c.asal;
+    document.getElementById("ciri").value = c.ciri;
+    document.getElementById("kepribadian").value = c.kepribadian;
+    document.getElementById("pakaian").value = c.pakaian;
+    document.getElementById("suara").value = c.suara;
+    document.getElementById("background").value = c.background;
+
+    generateCharacter();
+
+}
+
+// ==========================
+// HAPUS CHARACTER
+// ==========================
+
+function clearCharacter() {
+
+    if (!confirm("Hapus Character?")) return;
+
+    localStorage.removeItem("ckstudio_character");
+
+    document.getElementById("nama").value = "";
+    document.getElementById("umur").value = "";
+    document.getElementById("asal").value = "";
+    document.getElementById("ciri").value = "";
+    document.getElementById("kepribadian").value = "";
+    document.getElementById("pakaian").value = "";
+    document.getElementById("suara").value = "";
+    document.getElementById("background").value = "";
+    document.getElementById("hasilCharacter").value = "";
+
+}
+
+// ==========================
+// GENERATE SCENE
+// ==========================
 
 function generateScene() {
 
@@ -79,74 +156,100 @@ function generateScene() {
     const dialog = document.getElementById("dialog").value;
     const sound = document.getElementById("sound").value;
 
-    const prompt = `
-
-===================================
-CINEMATIC VIDEO PROMPT
-===================================
-
-Scene Title:
-${judul}
+    const prompt = `🎬 SCENE PROMPT
 
 ${dna}
 
------------------------------------
+=================================
 
-Location:
+Judul Scene:
+${judul}
+
+Lokasi:
 ${lokasi}
 
-Time:
+Waktu:
 ${waktu}
 
-Weather:
+Cuaca:
 ${cuaca}
 
 Mood:
 ${mood}
 
-Action:
+Aksi:
 ${aksi}
 
-Expression:
+Ekspresi:
 ${ekspresi}
 
-Dialogue:
+Dialog:
 ${dialog}
 
-Camera Movement:
+Gerakan Kamera:
 ${kamera}
 
 Ambient Sound:
 ${sound}
 
 Lighting:
-Natural cinematic lighting.
+Natural cinematic lighting
 
 Visual Style:
-Ultra realistic,
-cinematic,
-8K,
-movie quality,
-high detail,
-realistic skin texture,
-consistent character appearance.
+Ultra realistic
+Movie Quality
+8K
+Highly Detailed
+Consistent Character
 
 Negative Prompt:
-Text,
-watermark,
-logo,
-blurry,
-low quality,
-extra fingers,
-extra limbs,
-deformed face,
-duplicate character,
-artifacts,
-noise,
-distortion.
-
+Text
+Watermark
+Logo
+Blurry
+Low Quality
+Extra Fingers
+Extra Arms
+Duplicate Character
+Artifacts
 `;
 
     document.getElementById("hasilScene").value = prompt;
+
+}
+
+// ==========================
+// COPY PROMPT
+// ==========================
+
+function copyScene() {
+
+    const output = document.getElementById("hasilScene");
+
+    output.select();
+
+    document.execCommand("copy");
+
+    alert("✅ Prompt berhasil disalin");
+
+}
+
+// ==========================
+// DOWNLOAD TXT
+// ==========================
+
+function downloadPrompt() {
+
+    const text = document.getElementById("hasilScene").value;
+
+    const blob = new Blob([text], { type: "text/plain" });
+
+    const link = document.createElement("a");
+
+    link.href = URL.createObjectURL(blob);
+
+    link.download = "ScenePrompt.txt";
+
+    link.click();
 
 }
