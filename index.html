@@ -1,129 +1,138 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
+
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CK Studio - AI Drama Production Suite</title>
 
-<title>CeritaKita Prompt Studio</title>
-
-<link rel="stylesheet" href="style.css">
-
+    <link rel="stylesheet" href="style.css">
 </head>
-
 
 <body>
 
+    <!-- HEADER -->
+    <header class="header">
 
-<div class="app">
+        <div>
+            <h1>🎬 CK Studio</h1>
+            <p>AI Drama Production Suite</p>
+        </div>
 
+        <div class="version">
+            Version 0.1
+        </div>
 
-<aside>
+    </header>
 
-<h2>🎬 CK Studio</h2>
+    <!-- MENU -->
+    <nav class="menu">
 
-<button>🏠 Dashboard</button>
+        <button>🏠 Dashboard</button>
 
-<button>👤 Character DNA</button>
+        <button>👤 Character</button>
 
-<button>🎬 Scene Builder</button>
+        <button>🎬 Scene</button>
 
-<button>📺 Episode Builder</button>
+        <button>📺 Episode</button>
 
-<button>📚 Story Bible</button>
+        <button>📖 Storyboard</button>
 
+    </nav>
 
-</aside>
+    <div class="container">
 
+        <!-- CHARACTER -->
+        <section class="card">
 
+            <h2>👤 Character Manager</h2>
 
-<main>
+            <input id="nama" placeholder="Nama Karakter">
 
+            <input id="umur" placeholder="Umur">
 
-<header>
+            <input id="asal" placeholder="Asal / Etnis">
 
-<h1>CeritaKita Prompt Studio</h1>
+            <input id="ciri" placeholder="Ciri Fisik">
 
-<p>AI Drama Production Dashboard</p>
+            <input id="kepribadian" placeholder="Kepribadian">
 
-</header>
+            <input id="pakaian" placeholder="Pakaian">
 
+            <input id="suara" placeholder="Suara">
 
+            <textarea id="background"
+                placeholder="Background Karakter"></textarea>
 
-<div class="grid">
+            <button onclick="generateCharacter()">
 
+                Generate Character DNA
 
-<div class="panel">
+            </button>
 
+            <textarea id="hasilCharacter"
+                placeholder="Hasil Character DNA"></textarea>
 
-<h2>Master Character</h2>
+        </section>
 
+        <!-- SCENE -->
+        <section class="card">
 
-<img src="assets/laras.png">
+            <h2>🎬 Scene Builder</h2>
 
+            <input id="judul" placeholder="Judul Scene">
 
-<h3>Laras</h3>
+            <input id="lokasi" placeholder="Lokasi">
 
-<p>
-Perempuan 23 tahun,
-keturunan China Indonesia,
-survival di pulau terpencil.
-</p>
+            <input id="waktu" placeholder="Waktu">
 
+            <input id="cuaca" placeholder="Cuaca">
 
-<button>
-Generate Prompt
-</button>
+            <input id="mood" placeholder="Mood">
 
+            <input id="aksi" placeholder="Aksi Karakter">
 
-</div>
+            <input id="ekspresi" placeholder="Ekspresi">
 
+            <input id="kamera" placeholder="Gerakan Kamera">
 
+            <input id="dialog" placeholder="Dialog">
 
+            <input id="sound" placeholder="Ambient Sound">
 
-<div class="panel">
+            <button onclick="generateScene()">
 
+                Generate Scene Prompt
 
-<h2>Scene Generator</h2>
+            </button>
 
+            <textarea id="hasilScene"
+                placeholder="Hasil Prompt Scene"></textarea>
 
-<input placeholder="Lokasi">
+        </section>
 
+        <!-- OUTPUT -->
+        <section class="card">
 
-<input placeholder="Situasi">
+            <h2>📋 Prompt Result</h2>
 
+            <button id="copyBtn">
 
-<select>
+                📋 Copy Prompt
 
-<option>Takut</option>
+            </button>
 
-<option>Sedih</option>
+            <button id="downloadBtn">
 
-<option>Bahagia</option>
+                💾 Download TXT
 
-</select>
+            </button>
 
+        </section>
 
-<button>
-Create Scene
-</button>
+    </div>
 
-
-<textarea></textarea>
-
-
-</div>
-
-
-
-</div>
-
-
-
-</main>
-
-
-</div>
-
-
-<script src="script.js"></script>
+    <script src="script.js"></script>
 
 </body>
 
